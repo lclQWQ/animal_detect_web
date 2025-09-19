@@ -1,0 +1,52 @@
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-radius: 18px;
+    position: relative;
+    background: white;
+}
+
+.animal-navbar {
+    background: linear-gradient(to right, var(--dark-green) 0%, var(--primary-green) 100%);
+    padding: 0.8rem 1.5rem;
+    position: relative;
+    z-index: 1000;
+}
+
+.nav-item {
+    margin: 0 8px;
+}
+
+.nav-link {
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85) !important;
+    padding: 8px 15px !important;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover, .nav-link:focus {
+    color: white !important;
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    color: white !important;
+    background: rgba(255, 255, 255, 0.25);
+    font-weight: 700;
+}
+
+.section-content {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.section-content.active {
+    opacity: 1;
+    transform: translateY(0);
+}

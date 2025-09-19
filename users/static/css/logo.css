@@ -1,0 +1,33 @@
+/* Logo容器样式 */
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: mediumspringgreen;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+    padding: 3px 8px;
+}
+
+.navbar-brand img {
+    width: 36px;
+    height: 36px;
+    margin-right: 12px;
+    transition: all 0.3s ease;
+    object-fit: contain;
+}
+
+.navbar-brand:hover {
+    transform: translateY(-2px);
+}
+
+/* 文字样式 */
+.navbar-brand span {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navbar-brand:hover span {
+    color: var(--light-green);
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>动物识别</title>
+    <link rel="stylesheet" href="{% static 'plugins/bootstrap-5.2.3/css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'plugins/fontawesome-free-5.15.4/css/all.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main_page.css' %}">
+    <link rel="stylesheet" href="{% static 'css/navigation_bar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/logo.css' %}">
+    <link rel="stylesheet" href="{% static 'css/btn_log_register.css' %}">
+    <link rel="stylesheet" href="{% static 'css/menu_login_register.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hero_section.css' %}">
+    <link rel="stylesheet" href="{% static 'css/about-section.css' %}">
+</head>
+<body>
+
+<!-- 导航栏 -->
+<div class="header-container">
+    <nav class="navbar navbar-expand-lg animal-navbar" style="background-color: #e3f2fd;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="">
+                <img src="{% static 'img/Logo1.png' %}" alt="动物识别Logo"
+                     class="d-inline-block align-text-top">
+                <span>动物识别助手</span>
+            </a>
+
+            <div class="collapse navbar-collapse ">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 text-center ">
+                    <li class="nav-item px-2">
+                        <a class="nav-link active" aria-current="page" href="#" data-target="home-section">首页</a>
+                    </li>
+                    <li class="nav-item px-2">
+                        <a class="nav-link" href="#" data-target="recognition-section">动物识别</a>
+                    </li>
+                    <li class="nav-item px-2">
+                        <a class="nav-link" href="#" data-target="about-section">关于网站</a>
+                    </li>
+                </ul>
+                <form class="d-flex ms-auto">
+                    <div class="dropdown user-dropdown" id="userDropdown" style="display: none;">
+                        <button class="btn btn-animal btn-login dropdown-toggle" type="button" id="userMenuButton"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                            <span id="usernameDisplay">用户名</span>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="userMenuButton">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user"></i> 个人中心</a></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> 注销</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div id="authButtons">
+                        <button type="button" class="btn btn-animal btn-login me-2" id="loginBtn">登 录</button>
+                        <button type="button" class="btn btn-animal btn-register" id="registerBtn">注 册</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </nav>
+</div>
+
+<!-- 首页内容 -->
+<section class="hero-section section-content active" id="home-section">
+    <div class="container">
+        <h1 class="hero-title">探索神奇的动物世界</h1>
+        <p class="hero-subtitle">
+            使用先进的人工智能技术，快速识别超过5000种动物物种。上传图片，获取详细的动物信息和保护知识。</p>
+
+        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+        <button class="upload-btn" id="uploadTrigger">
+            <i class="fas fa-cloud-upload-alt"></i> 上传动物图片
+        </button>
+        <p class="upload-hint">支持 JPG、PNG 格式，最大 5MB</p>
+    </div>
+</section>
+
+<!-- 动物识别内容区域 -->
+<section id="recognition-section" class="recognition-section section-content" style="display: none;">
+    <div class="container">
+
+        <!-- 上传按钮区域 -->
+        <div class="recognition-upload-area text-center">
+            <input type="file" id="recognitionFileInput" accept="image/*" style="display: none;">
+            <button class="upload-btn recognition-upload-btn" id="recognitionUploadTrigger">
+                <i class="fas fa-cloud-upload-alt"></i> 上传动物图片
+            </button>
+            <p class="upload-hint">支持 JPG、PNG 格式，最大 5MB</p>
+        </div>
+
+        <div class="recognition-container">
+            <!-- 识别图片展示 -->
+            <div class="image-preview">
+                <div id="previewPlaceholder" class="preview-placeholder">
+                    <i class="fas fa-image"></i>
+                    <p>图片预览区域</p>
+                </div>
+                <img id="recognitionImage" src="" alt="识别图片" style="display: none;">
+            </div>
+
+            <!-- 识别结果展示 -->
+            <div id="recognitionResult" class="result-details">
+                <div id="resultPlaceholder" class="result-placeholder">
+                    <i class="fas fa-search"></i>
+                    <p>识别结果将显示在这里</p>
+                </div>
+
+                <div class="recognition-status" id="recognitionStatus">
+                    <div class="loading-indicator" id="recognitionLoading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>正在识别中，请稍候...</p>
+                    </div>
+                </div>
+
+                <!-- 识别结果详情 (动态填充) -->
+                <div id="animalDetails" style="display: none;">
+                    <!-- 结果内容将通过JS填充 -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- 关于网站内容区域 -->
+<section id="about-section" class="about-section section-content" style="display: none;">
+    <div class="container">
+
+        <div class="about-content">
+            <!-- 标题区域 -->
+            <div class="about-header">
+                <h1>关于动物识别助手</h1>
+                <div class="title-decoration">
+                    <div class="decoration-leaf"></div>
+                    <div class="decoration-leaf"></div>
+                </div>
+            </div>
+
+            <!-- 主要内容区域 -->
+            <div class="about-card">
+                <div class="card-header">
+                    <div class="avatar-container">
+                        <div class="avatar-placeholder">
+                            <img src="{% static 'img/wuwa.jpg' %}" alt="" >
+                        </div>
+                        <div class="avatar-info">
+                            <h2>熬夜大熊猫</h2>
+                            <p>网站开发者</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="about-text">
+                        <p>欢迎来到动物识别助手！</p>
+                        <p>这个项目只是为了丰富简历，目前还存在很多BUG，请千万不要让我修改！ (╥﹏╥)</p>
+                        <p>无论您是专业研究人员还是动物爱好者，这个网站一定给不了你什么帮助，请好好使用百度百科！</p>
+                    </div>
+
+                    <div class="contact-section">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-info">
+                                <h3>联系方式</h3>
+                                <p class="email">
+                                    <i class="fas fa-at"></i>
+                                    <a href="mailto:2427888079@qq.com">2427888079@qq.com</a>
+                                </p>
+                                <p class="qq">
+                                    <i class="fab fa-qq"></i>
+                                    QQ: 2427888079
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="fun-fact">
+                            <h4><i class="fas fa-lightbulb"></i> 有趣的事实</h4>
+                            <p>大熊猫每天需要花费12-16小时进食。</p>
+                        </div>
+                    </div>
+
+                    <div class="inspiration">
+                        <h3><i class="fas fa-quote-left"></i> 网站创意</h3>
+                        <blockquote>
+                            并没有什么创意(◜◔。◔◝)
+                        </blockquote>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 登录模态框 -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+            <span class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </span>
+
+        <div class="animal-icon">
+            <i class="fas fa-lock"></i>
+        </div>
+
+        <h2 class="modal-title">账号登录</h2>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">用户名或手机号</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" class="form-control" placeholder="请输入用户名或手机号"
+                           autocomplete="off">
+                </div>
+                <div class="error-message" id="login_usernameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">密码</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" class="form-control" placeholder="请输入密码">
+                </div>
+                <div class="error-message" id="login_passwordError"></div>
+            </div>
+
+            <button type="submit" class="btn-modal" id="submitLogin">
+                <span>登录</span>
+                <div class="spinner" id="loginSpinner"></div>
+            </button>
+
+            <div class="form-footer">
+                <p>还没有账号？<a href="#" id="toRegister">立即注册</a></p>
+                <p><a href="#">忘记密码？</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 注册模态框 -->
+<div class="modal" id="registerModal">
+    <div class="modal-content">
+    <span class="close-modal" id="closeRegisterModal">
+      <i class="fas fa-times"></i>
+    </span>
+
+        <div class="animal-icon">
+            <i class="fas fa-user-plus"></i>
+        </div>
+
+        <h2 class="modal-title">创建新账户</h2>
+
+        <form id="registerForm">
+            <!-- 用户名 -->
+            <div class="form-group">
+                <label for="regUsername">用户名</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="regUsername" class="form-control" placeholder="4-20个字符">
+                </div>
+                <div class="error-message" id="regUsernameError"></div>
+            </div>
+
+            <!-- 手机号 -->
+            <div class="form-group">
+                <label for="regPhone">手机号</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="regPhone" class="form-control" placeholder="11位手机号">
+                </div>
+                <div class="error-message" id="regPhoneError"></div>
+            </div>
+
+            <!-- 密码 -->
+            <div class="form-group">
+                <label for="regPassword">密码</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regPassword" class="form-control" placeholder="至少6位">
+                </div>
+                <div class="error-message" id="regPasswordError"></div>
+            </div>
+
+            <!-- 确认密码 -->
+            <div class="form-group">
+                <label for="regConfirmPassword">确认密码</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regConfirmPassword" class="form-control" placeholder="再次输入密码">
+                </div>
+                <div class="error-message" id="regConfirmPasswordError"></div>
+            </div>
+
+            <button type="submit" class="btn-modal" id="submitRegister">
+                <span>注册</span>
+                <div class="spinner" id="registerSpinner"></div>
+            </button>
+
+            <div class="form-footer">
+                <p>已有账号？<a href="#" id="toLogin">立即登录</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'plugins/bootstrap-5.2.3/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/menu_focus.js' %}"></script>
+<script src="{% static 'js/login.js' %}"></script>
+<script src="{% static 'js/register.js' %}"></script>
+<script src="{% static 'js/recognition.js' %}"></script>
+</body>
+</html>

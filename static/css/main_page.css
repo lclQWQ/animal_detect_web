@@ -1,0 +1,25 @@
+:root {
+    --primary-green: #2a9d8f;
+    --dark-green: #264653;
+    --light-green: #e9f5db;
+    --accent-color: #e76f51;
+    --text-dark: #2b2d42;
+    --error-color: #e63946;
+}
+
+body {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e6f7ff 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+}
+
+
+
+
+
+
+
+
+
+
